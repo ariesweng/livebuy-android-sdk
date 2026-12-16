@@ -11,6 +11,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > GitHub Pages (`https://ariesweng.github.io/livebuy-android-sdk/`). The published Maven `version` is
 > read from `LIVEBUY_MAVEN_VERSION` at release time; the channel itself is version-agnostic.
 
+## [4.36.0] - 2026-12-16
+
+> **Minor（iOS＋Android 同發）。** 新增留言檢舉與封鎖（App Store 1.2）、自己的留言不可長按、歡迎訊息 `greeting` 與 AI 回覆 `ai_name`；
+> 動到 `livebuy`（core）、`livebuy-ui`（view-model）、`livebuy-reference-ui`（drop-in 像素）。
+> ⚠️ **源碼層 BREAKING（小）**：`LBMessageKind` 新增 `Greeting`，對它寫了沒有 `else` 的窮舉 `when` 表達式的 host 需補一個分支；沒有移除、改名或改簽章的公開 API。
+> 留言檢舉與封鎖需後端正式機部署相關端點才會有資料（待後端確認）。完整敘述見 [`docs/release-notes/v4.36.0.md`](../docs/release-notes/v4.36.0.md)。
+
+### Added
+
+- **留言檢舉與封鎖（core）**：`LivebuySDK.reportComment(videoId, commentId, reason, note = null)`、`blockUser(videoId, commentId)`（回 `LBBlockResult`）、
+  `unblockUser(blockId)`、`fetchBlockedUsers(shopId)`（回 `List<LBBlockedUser>`）；皆為 `suspend`；`sdkConfig.moderation`（`LBModerationConfig`）（來自 `/sdk/config` 的 `extensions.moderation`：
+  `enabled`／`contact_email`／`terms_url`／`report_reasons`）；`LBComment.id`／`author`、`LBPushMsg.author`、`LBPinnedMessage.author`、輪詢回應的 `removedIds`；被限流時沿用既有錯誤，
+  用 `LBError.backendErrorCode == "rate_limited"` 判讀。入口只依 `sdkConfig.moderation.enabled`。
+- **自己的留言不可長按**：`LivebuySDK.isOwnAuthorKey(author)`（純記憶體，`clearUser()` 清空）。
+- **留言檢舉與封鎖（view-model，`livebuy-ui`）**：`DefaultModeration` 狀態機（長按判定、檢舉／封鎖／解除、封鎖名單、`removed` 與封鎖後清畫面、outcome）；
+  條款同意存裝置（`SharedPreferences` 檔 `lb_sdk_prefs`，key `lb_moderation_terms_accepted`，`clearUser()` 不清）。
+- **留言檢舉與封鎖（drop-in 像素，`livebuy-reference-ui`）**：長按留言選單、檢舉理由、條款同意、封鎖名單、「⋯」入口（啟用時取代直播底部列分享鈕，分享收進選單）、結果提示；
+  新增 25 個 `moderation_*` 五語系文案（zh-CN／ms-MY／id-ID／en 為機器翻譯、待母語者確認）。
+- **歡迎訊息與 AI 名稱（core）**：`LBMessageKind.Greeting`；`LBPushMsg`／`LBComment` 新增 `aiName`，AI 回覆的名字以 `ai_name` 優先；`POLL_RECEIVED`／`CHAT_HISTORY_LOADED` payload 帶 `ai_name`。
+- `BackendErrorCode` 目錄新增 `comment_not_found`、`report_not_allowed`、`block_not_allowed`、`block_not_found`（不新增公開 error kind）。
+
+### Changed
+
+- ⚠️ **BREAKING（源碼層，小）**：`LBMessageKind` 新增 `Greeting`；host 若對 `LBMessageKind` 寫了沒有 `else` 的窮舉 `when` 表達式，需補 `Greeting` 分支。
+- ⚠️ **drop-in 行為改變**：後端 `extensions.moderation.enabled` 為 1 時，直播底部列的分享鈕改為「⋯」，分享收進選單。
+- 聊天室：歡迎訊息改用主播回覆版型；回放的 AI 回覆帶 AI 標與引用；AI 標改實心灰底、被回覆內容改為名稱上方一行灰色引用列（對齊網頁前台）。
+- `LBPushMsg`／`LBComment` 等模型新增帶預設值的 optional 欄位（`author`、`aiName`、`id`），源碼相容。
+
+### Fixed
+
+- （無）
+
 ## [4.35.0] - 2026-12-02
 
 > **Minor（iOS＋Android 同發）。** 新增通行證模式，只動 `livebuy`（core）；**無 BREAKING**（公開建構子 `APIClient(apiKey, secret, …)` 保留），`livebuy-ui`／`livebuy-reference-ui` 零變更。
