@@ -1,0 +1,104 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "tv.livebuy",
+    "module": "livebuy-ui",
+    "version": "4.38.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.6"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "tv.livebuy",
+          "module": "livebuy",
+          "version": {
+            "requires": "4.38.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.22"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "livebuy-ui-4.38.0.aar",
+          "url": "livebuy-ui-4.38.0.aar",
+          "size": 392901,
+          "sha512": "b65b5521635e9272cd5c49fcf31a6481ed45666b50ec852e2aea23ad2b2d128c7e32048c36aa82dae9458f8c4c7ab46973b17a419869a11ffa833c7dd4c2f929",
+          "sha256": "9e840d5426302895079e4f315c357c8c4dadbfa0a3b998b24628daad301f830f",
+          "sha1": "12aac56c5d83e6f9566cfc29a931c44b78230268",
+          "md5": "c264ec4fb695782703ff07bb7c647ba9"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.browser",
+          "module": "browser",
+          "version": {
+            "requires": "1.8.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.7.3"
+          }
+        },
+        {
+          "group": "tv.livebuy",
+          "module": "livebuy",
+          "version": {
+            "requires": "4.38.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.22"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "livebuy-ui-4.38.0.aar",
+          "url": "livebuy-ui-4.38.0.aar",
+          "size": 392901,
+          "sha512": "b65b5521635e9272cd5c49fcf31a6481ed45666b50ec852e2aea23ad2b2d128c7e32048c36aa82dae9458f8c4c7ab46973b17a419869a11ffa833c7dd4c2f929",
+          "sha256": "9e840d5426302895079e4f315c357c8c4dadbfa0a3b998b24628daad301f830f",
+          "sha1": "12aac56c5d83e6f9566cfc29a931c44b78230268",
+          "md5": "c264ec4fb695782703ff07bb7c647ba9"
+        }
+      ]
+    }
+  ]
+}
